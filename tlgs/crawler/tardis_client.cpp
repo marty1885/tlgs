@@ -112,7 +112,15 @@ Task<TardisPage> TardisClient::updates(int64_t since, int64_t till, const std::s
     if(response->getHeader("gemini-status") != "20")
         throw std::runtime_error("TARDIS updates returned " + response->getHeader("gemini-status") + " " + response->getHeader("meta"));
     const auto update = nlohmann::json::parse(response->body());
-    TardisPage page{.hasMore = update.at("has_more").get<bool>(), .resumeToken = update.value("resume_token", ""), .till = update.at("till_unix_millis").get<int64_t>()};
+    const auto resumeToken = update.find("resume_token");
+    TardisPage page{
+        .hasMore = update.at("has_more").get<bool>(),
+        .resumeToken = resumeToken == update.end() || resumeToken->is_null()
+            ? std::string{} : resumeToken->get<std::string>(),
+        .till = update.at("till_unix_millis").get<int64_t>()
+    };
+    if(page.hasMore && page.resumeToken.empty())
+        throw std::runtime_error("TARDIS update page has more results but no resume token");
     if(update.at("results").empty()) co_return page;
     std::string batch = update.at("batch_token").get<std::string>();
     std::unordered_map<int64_t, std::string> bodies;
