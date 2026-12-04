@@ -1,5 +1,13 @@
 <%view header %>
 
+### 2026-12-05
+
+We are planning on a certificate change. Due to TLGS using P-256 certificate and the NSA's recent note around cryptographic algorithms. The operators of the service considered the situation requires preemptive measures. A new certificate using ML-DSA-86 keys will replace the current P-256 will be activated on 2026-12-13.
+
+The new certificate should have the SHA256 fingerprint of 9A:36:4B:1F:0D:4C:74:5E:09:E5:03:29:B1:3A:61:79:08:DB:E2:8F:9D:2D:C3:F9:16:50:E2:BA:2F:A5:E4:4B
+
+For users who cannot use PQC (ex. the TLS implementation does not support PQC) or does not trust PQC security, please connect to gemini://tlgs.one:1964/ as an alternative. The port serves the same pages under RSA-4096.
+
 ### 2026-10-21
 
 Congraduations to OpenBSD releasing version 8.0 today! TLGS also has been updated to run on OpenBSD 8.0. In the mean time, the raking herustic has been updated to remove unnecessary terms and optimized the search result highlighting. You should have a better search experience in both speed and preview quality.
